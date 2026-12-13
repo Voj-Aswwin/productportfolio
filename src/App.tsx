@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CosmicBackground from './components/CosmicBackground';
@@ -10,7 +10,7 @@ import type { StartupType } from './components/StartupShowcase';
 import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
 import MorphingO from './components/MorphingO';
 import MorphingMoneySS from './components/MorphingMoneySS';
-import AskVojaswwin from './components/AskVojaswwin';
+const AskVojaswwin = lazy(() => import('./components/AskVojaswwin'));
 
 
 // Custom icons using Lucide
@@ -360,25 +360,22 @@ function App() {
       name: 'Bliss — Adaptive AI scheduling (case).pdf',
       path: '/Artefacts/Case Competitions/Bliss_Partner_Product.pdf',
       category: 'Case competition',
-      heading: 'When the gig economy finally learns to play fair',
-      description:
-        'Bliss partner case: an AI system that rewards reliability, trims cancellations, and opens fairer opportunities for gig workers. Problem framing, solution mechanics, and rollout narrative for the modern workforce.',
+      heading: 'Bliss',
+      description: 'AI scheduling that rewards gig reliability',
     },
     {
       name: 'Streama — Digital wellbeing (case).pdf',
       path: '/Artefacts/Case Competitions/Streama - Digital Well Being.pdf',
       category: 'Case competition',
-      heading: 'Your binge knows midnight better than you do',
-      description:
-        'Streama deck on shifting streaming from raw watch time to digital wellbeing: late-night sessions, post-binge guilt, personas, and product moves that respect attention instead of only chasing engagement.',
+      heading: 'Streama',
+      description: 'Streaming built around digital wellbeing',
     },
     {
       name: 'Upwise.AI — Prod Blitz 3.0 (case).pdf',
       path: '/Artefacts/Case Competitions/Upwise.AI.pdf',
       category: 'Case competition',
-      heading: 'Forty-eight hours, one blank deck, one room to win',
-      description:
-        'Prod Blitz 3.0 presentation for Upwise.AI—team story, positioning, and a tight pitch built under competition pressure. Discovery, narrative, and how the idea lands when minutes on stage matter.',
+      heading: 'Upwise.AI',
+      description: 'Prod Blitz 3.0 competition pitch',
     },
   ];
 
@@ -387,9 +384,8 @@ function App() {
       name: 'PetInsurance — Product design.pdf',
       path: '/Artefacts/Product Design/PetInsurance - Product Design.pdf',
       category: 'Product design',
-      heading: 'India loves its pets to the vet—and almost never insures them',
-      description:
-        'End-to-end product design exploration for pet insurance: market growth, why coverage lags, and UX directions that make policies feel obvious. Research signals, problem statement, and concepts pet parents would trust.',
+      heading: 'Pet Insurance',
+      description: 'Making pet insurance feel obvious',
     },
   ];
 
@@ -398,10 +394,9 @@ function App() {
       name: 'BMS — Live events solo attendance PRD.pdf',
       path: '/Artefacts/PRD/BMS PRD.pdf',
       category: 'PRD',
-      heading: 'Solo at a gig should feel like an invitation, not a dare',
-      description:
-        'PRD encouraging solo attendance at live events: the hesitation loop, social proof, and features that help strangers become a crowd you chose. Scope, MVP slice, release target, and owner roles spelled out.',
-      thumbnail: '/thumbnails/bookmyshow.png',
+      heading: 'BookMyShow',
+      description: 'Helping people attend live events solo',
+      thumbnail: '/thumbnails/bookmyshow.webp',
     },
   ];
 
@@ -410,35 +405,31 @@ function App() {
       name: 'Ask Maps India — teardown.pdf',
       path: '/Artefacts/Product Teardowns/Ask_Maps_India.pdf',
       category: 'Product teardown',
-      heading: 'Google Maps learned to chat—and India is the lab bench',
-      description:
-        'Teardown of Ask Maps in India: Gemini-style conversational answers inside Maps, refinement flows, and how monetisation shows up beside “helpful” replies. Contrasts classic search with the new conversational surface.',
+      heading: 'Ask Maps India',
+      description: 'Google Maps conversational search, dissected',
     },
     {
       name: 'inshort — teardown.pdf',
-      path: '/Artefacts/Product Teardowns/inshorts.pdf',
+      path: '/Artefacts/Product Teardowns/Inshots.pdf',
       category: 'Product teardown',
-      heading: 'The quiet ritual hiding inside a billion casual edits',
-      description:
-        'Feature-level teardown of inshort for daily creators: habit loops, the “daily ritual” angle, and what keeps trimming and posting frictionless. PM view on retention hooks versus switching costs.',
-      thumbnail: '/thumbnails/inshort.png',
+      heading: 'Inshorts',
+      description: 'News in 60 words, dissected',
+      thumbnail: '/thumbnails/inshort.webp',
     },
     {
       name: 'The Souled Store — teardown.pdf',
       path: '/Artefacts/Product Teardowns/The Souled Store App.pdf',
       category: 'Product teardown',
-      heading: 'Merch, music, and the impulse buy dressed as identity',
-      description:
-        'App teardown for The Souled Store: fandom catalogue psychology, loyalty touches, and checkout tuned for cult commerce. Where the experience sings—and where the funnel still leaves money on the table.',
+      heading: 'The Souled Store',
+      description: 'Fandom commerce and checkout psychology',
     },
     {
       name: 'Excalidraw — teardown.pdf',
       path: '/Artefacts/Product Teardowns/Exalidraw.pdf',
       category: 'Product teardown',
-      heading: 'Infinite canvas, zero patience—speed as the real feature',
-      description:
-        'Excalidraw teardown on why “fast and light” beats feature sprawl for whiteboards: collaboration, exports, and positioning against heavier diagramming suites. Notes on who wins when latency is the UX.',
-      thumbnail: '/thumbnails/excalidraw.png',
+      heading: 'Excalidraw',
+      description: 'Why speed beats features in whiteboards',
+      thumbnail: '/thumbnails/excalidraw.webp',
     },
   ];
 
@@ -447,9 +438,8 @@ function App() {
       name: 'Sarvam / Indus — AI evaluation.pdf',
       path: '/Artefacts/AI Evals/Sarvam_Indus.pdf',
       category: 'AI evaluation',
-      heading: 'Grading models the way users actually feel the answer',
-      description:
-        'Structured evaluation work on Sarvam / Indus outputs: rubrics for usefulness, tone, and local context when models answer messy real-world prompts. Method, sample runs, and what “good” looked like on review.',
+      heading: 'Sarvam / Indus',
+      description: 'Evaluating Indic LLM answer quality',
       thumbnail: '/thumbnails/sarvam.png',
     },
   ];
@@ -458,9 +448,9 @@ function App() {
     {
       id: 'linkedin-carousel',
       name: 'LinkedIn Carousel Creator',
-      thumbnail: '/projects/linkedin-carousel-generator/CaroselCreatorThumbnail.png',
+      thumbnail: '/projects/linkedin-carousel-generator/CaroselCreatorThumbnail.webp',
       video: '/projects/linkedin-carousel-generator/CarouselCreator.mp4',
-      description: 'An AI-powered tool that generates engaging LinkedIn carousels from simple text prompts. It streamlines content creation for professionals building their personal brand.',
+      description: 'Text prompt to LinkedIn carousel, instantly.',
       pmUseCase: 'Identified a friction point for creators taking too much time to design carousels. Built a minimal, automated creation flow that gets them from 0 to 1 instantly, reducing time-to-publish by 90%.',
       techStack: ['React', 'Next.js', 'TailwindCSS', 'OpenAI API'],
       githubUrl: 'https://github.com/Voj-Aswwin/Linkedin-Carousel-Generator',
@@ -472,15 +462,27 @@ function App() {
     {
       id: 'ahar',
       name: 'Ahar.AI',
-      tagline: 'AI-powered Restaurant Management Software',
-      videoEmbedUrl: 'https://drive.google.com/file/d/1_XNZbNd_GjUb_CaV8VE1-EDslKPde-ax/preview?autoplay=1',
-      description:'Ahar is an AI-driven restaurant management platform built to eliminate the operational chaos that kills most F&B businesses before they scale',
+      tagline: 'AI operations for restaurants',
+      video: '/startups/ahar.mp4',
+      poster: '/startups/ahar-poster.webp',
       myRole: 'Product Lead & Co-founder',
       contributions: [
-        'User Research & Problem Space — Interviewed restaurant owners across QSR and fine-dining to pinpoint the biggest operational leaks in procurement and margin management.',
-        'AI System Design — Built event-driven AI agents that cut manual ops by 12 hrs/week and redesigned the chatbot architecture to slash LLM inference costs by 85%.',
-        'Technical Execution — Shipped a Sales Prediction ML model at 93% accuracy and delivered the full MVP in 6 weeks.',
+        'AI agents saving 12 hrs/week',
+        'Cut LLM inference costs 85%',
+        'Sales forecasting at 93% accuracy',
+        'Shipped the MVP in 6 weeks',
       ],
+    },
+  ];
+
+  const startupPitches: StartupType[] = [
+    {
+      id: 'matiks',
+      label: 'Video pitch',
+      name: 'Matiks',
+      tagline: 'Product ideas pitched to Matiks',
+      video: '/startups/matiks.mp4',
+      poster: '/startups/matiks-poster.webp',
     },
   ];
 
@@ -909,8 +911,9 @@ function App() {
             <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-end justify-center md:justify-start md:-translate-x-10 lg:-translate-x-14 xl:-translate-x-16">
               <img
                 ref={heroImgRef}
-                src="/HeroSectionImage.png"
-                alt="Portrait"
+                src="/HeroSectionImage.webp"
+                alt="Portrait of Vojaswwin"
+                fetchPriority="high"
                 className="block h-[82svh] lg:h-[86svh] xl:h-[88svh] w-auto max-w-[92vw] md:max-w-none object-contain select-none pointer-events-none"
                 draggable={false}
                 onLoad={() => {
@@ -998,7 +1001,7 @@ function App() {
                     ref={arrowheadPathRef}
                     d="M 0 0 L 3 1.5 L 0 3"
                     fill="none"
-                    stroke="#0891b2"
+                    stroke="#ef4444"
                     strokeWidth="0.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -1009,7 +1012,7 @@ function App() {
               <path
                 ref={arrowPathRef}
                 d=""
-                stroke="#0891b2"
+                stroke="#ef4444"
                 strokeWidth="0.4"
                 fill="none"
                 strokeLinecap="round"
@@ -1043,6 +1046,15 @@ function App() {
                     Startups
                   </h3>
                   <StartupShowcase startups={startups} />
+                </div>
+                <div>
+                  <h3
+                    className="text-xl sm:text-2xl md:text-3xl font-bold text-black underline decoration-red-600 decoration-[3px] underline-offset-[8px] mb-8"
+                    style={{ fontFamily: "'League Spartan', sans-serif" }}
+                  >
+                    Video Pitches to Startups
+                  </h3>
+                  <StartupShowcase startups={startupPitches} />
                 </div>
                 <ArtifactGallery title="Product teardowns" artifacts={productTeardownsArtifacts} />
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8 items-start">
@@ -1193,7 +1205,7 @@ function App() {
       </section>
 
       {/* AI Chatbot — Ask Vojaswwin */}
-      <AskVojaswwin />
+      <Suspense fallback={null}><AskVojaswwin /></Suspense>
     </div>
   );
 }

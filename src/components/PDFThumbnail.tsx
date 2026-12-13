@@ -1,9 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorker from 'pdfjs-dist/build/pdf.worker?url';
 
-// Set up the worker for pdf.js using the local worker from the installed package
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+// pdf.js (~1 MB) is loaded on demand, only once a thumbnail scrolls near the viewport
+let pdfjsPromise: Promise<typeof import('pdfjs-dist')> | null = null;
+const loadPdfjs = () => {
+  if (!pdfjsPromise) {
+    pdfjsPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker?url'),
+    ]).then(([lib, worker]) => {
+      lib.GlobalWorkerOptions.workerSrc = worker.default;
+      return lib;
+    });
+  }
+  return pdfjsPromise;
+};
 
 interface PDFThumbnailProps {
   pdfPath: string;
@@ -15,8 +25,26 @@ const PDFThumbnail = ({ pdfPath, className = '' }: PDFThumbnailProps) => {
   const renderTaskRef = useRef<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
+    const el = canvasRef.current?.parentElement ?? canvasRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     let isMounted = true;
     
     const loadThumbnail = async () => {
@@ -36,6 +64,8 @@ const PDFThumbnail = ({ pdfPath, className = '' }: PDFThumbnailProps) => {
         setError(false);
 
         // Load the PDF
+        const pdfjsLib = await loadPdfjs();
+        if (!isMounted) return;
         const loadingTask = pdfjsLib.getDocument(pdfPath);
         const pdf = await loadingTask.promise;
 
@@ -98,7 +128,7 @@ const PDFThumbnail = ({ pdfPath, className = '' }: PDFThumbnailProps) => {
         renderTaskRef.current = null;
       }
     };
-  }, [pdfPath]);
+  }, [pdfPath, inView]);
 
   if (error) {
     return (

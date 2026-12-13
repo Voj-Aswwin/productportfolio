@@ -61,7 +61,9 @@ const CosmicBackground = () => {
       radius: number;
       color: string;
     }> = [];
-    const numParticles = 80;
+    const isSmall = window.innerWidth < 768;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const numParticles = isSmall ? 35 : 65;
 
     for (let i = 0; i < numParticles; i++) {
       const color = nodeColors[Math.floor(Math.random() * nodeColors.length)];
@@ -110,31 +112,20 @@ const CosmicBackground = () => {
           const p2 = particles[j];
           const dx2 = p.x - p2.x;
           const dy2 = p.y - p2.y;
-          const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
-
-          if (dist2 < 120) {
-            const alpha = 0.22 - (dist2 / 120) * 0.22;
-            
-            // Draw gradient line between particles using their colors
-            const gradient = ctx.createLinearGradient(p.x, p.y, p2.x, p2.y);
-            
-            // We use rgba version of the color to apply the correct alpha
-            // An easier trick here is to use globalAlpha
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            gradient.addColorStop(0, p.color);
-            gradient.addColorStop(1, p2.color);
-            
-            ctx.beginPath();
-            ctx.strokeStyle = gradient;
+          const d2sq = dx2 * dx2 + dy2 * dy2;
+          if (d2sq < 14400) {
+            const dist2 = Math.sqrt(d2sq);
+            ctx.globalAlpha = 0.22 - (dist2 / 120) * 0.22;
+            ctx.strokeStyle = p.color;
             ctx.lineWidth = 1;
+            ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.stroke();
-            ctx.restore();
           }
         }
 
+        ctx.globalAlpha = 1;
         // Glow effect
         ctx.save();
         ctx.globalAlpha = 0.3;
@@ -165,8 +156,15 @@ const CosmicBackground = () => {
         }
       }
 
-      animationFrame = requestAnimationFrame(animate);
+      if (!reduceMotion) animationFrame = requestAnimationFrame(animate);
     };
+
+    // Pause the loop while the tab is hidden
+    const onVisibility = () => {
+      cancelAnimationFrame(animationFrame);
+      if (!document.hidden) animate();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     animate();
 
@@ -174,6 +172,7 @@ const CosmicBackground = () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseout', handleMouseLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
       cancelAnimationFrame(animationFrame);
     };
   }, []);
